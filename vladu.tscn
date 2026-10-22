@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b5pnngeg2s1go"]
+
+[ext_resource type="Texture2D" uid="uid://bvo48bhsxfou3" path="res://icon.svg" id="1_58r1a"]
+
+[sub_resource type="GDScript" id="GDScript_o2ajj"]
+script/source = "extends  Sprite2D
+var hiz=100
+var yaricap = 64
+func _process(delta):
+	var yon=Input.get_vector(\"ui_left\", \"ui_right\", \"ui_up\", \"ui_down\")
+	position += yon*hiz*delta
+	position.x =clamp(position.x, yaricap,1170-yaricap)
+	position.y =clamp(position.y, yaricap,647-yaricap)
+	
+"
+
+[node name="oyun" type="Node2D" unique_id=228116692]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=507327318]
+texture = ExtResource("1_58r1a")
+script = SubResource("GDScript_o2ajj")
